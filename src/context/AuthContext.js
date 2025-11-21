@@ -4,13 +4,15 @@ import { Alert } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import api from '../services/api';
 
-const AuthContext = createContext(undefined);
+ export const AuthContext = createContext();
 
 export const useAuth = () => {
   const ctx = useContext(AuthContext);
   if (!ctx) throw new Error('useAuth must be used inside AuthProvider');
   return ctx;
 };
+
+
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
@@ -53,16 +55,19 @@ export const AuthProvider = ({ children }) => {
       console.log('[DEBUG] API response:', res);
 
       const token = res?.data?.token || res?.token;
+      console.log('[DEBUG] Extracted token:', token);
       if (!token) throw new Error(res?.message || 'Login failed: token not received');
       await AsyncStorage.setItem('token', token);
 
-      const userData = res?.data?.user || res?.user || {};
+      const userData = res && res.customer ? res.customer : {};
       const userDetails = {
         ...userData,
-        role: userData.role,
-        name: userData.full_name || userData.name,
+        role: 'customer',
+        name: userData.name,
         email: userData.email,
+        customer_id: userData.id,
       };
+      console.log('[DEBUG] Fetched user details:', userDetails);
       setUser(userDetails);
 
       console.log('[DEBUG] User details after login:', userDetails);

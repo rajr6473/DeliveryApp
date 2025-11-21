@@ -8,7 +8,7 @@ import Icon from 'react-native-vector-icons/MaterialIcons'; // or any icon libra
 
 
 export default function LoginScreen({ navigation }){
-const [email, setEmail] = useState('');
+const [phoneNumber, setPhoneNumber] = useState('');
 const [password, setPassword] = useState('');
 const [showPassword, setShowPassword] = useState(false);
 const [loading, setLoading] = useState(false);
@@ -17,7 +17,7 @@ const auth = useAuth();
 const onLogin = async () => {
     setLoading(true);
     try {
-      await auth.signIn({ email: email.trim(), password: password.trim() });
+      await auth.signIn({ phone_number: phoneNumber.trim(), password: password.trim() });
       // Navigation will happen automatically when user state changes
       // navigation.navigate('MainTabs');
     } catch (e) {
@@ -76,9 +76,9 @@ return (
         <Icon name="person" size={20} color="#666" style={{ marginRight: 8 }} />
         <TextInput
           style={{ flex: 1, fontSize: 16 }}
-          placeholder="User ID or Mobile Number"
-          value={email}
-          onChangeText={setEmail}
+          placeholder="Mobile Number"
+          value={phoneNumber}
+          onChangeText={setPhoneNumber}
           autoCapitalize="none"
         />
       </View>
@@ -105,9 +105,9 @@ return (
 
       {/* Action Links */}
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 24 }}>
-        <TouchableOpacity onPress={() => navigation.navigate('ForgotPassword')}>
+        {/* <TouchableOpacity onPress={() => navigation.navigate('ForgotPassword')}>
           <Text style={{ color: '#007bff' }}>Forgot Password?</Text>
-        </TouchableOpacity>
+        </TouchableOpacity> */}
         <TouchableOpacity onPress={() => navigation.navigate('Register')}>
           <Text style={{ color: '#007bff' }}>Register</Text>
         </TouchableOpacity>

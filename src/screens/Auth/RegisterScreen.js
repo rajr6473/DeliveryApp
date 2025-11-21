@@ -8,72 +8,53 @@ import { useNavigation } from '@react-navigation/native'; // assuming react-navi
 export default function RegisterScreen({ navigation }) {
   // State variables
   const [firstName, setFirstName] = useState('');
-  const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [passwordConfirmation, setPasswordConfirmation] = useState('');
   const [mobile, setMobile] = useState('');
-  const [userType, setUserType] = useState('user');
-  const [role, setRole] = useState('');
   const [address, setAddress] = useState('');
-  const [city, setCity] = useState('');
-  const [state, setState] = useState('');
-  const [panNumber, setPanNumber] = useState('');
-  const [gstNumber, setGstNumber] = useState('');
-  const [dob, setDob] = useState('');
-  const [gender, setGender] = useState('');
-  const [occupation, setOccupation] = useState('');
-  const [annualIncome, setAnnualIncome] = useState('');
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
+  const [loading, setLoading] = useState(false);
+  
 
   
-  const userTypes = ['agent', 'user'];
-  const roles = ['agent_role', 'user_role']; // Update as needed
-
+  
   const handleRegister = async () => {
+    // setLoading(true);
     setError('');
     setSuccess('');
     // Basic presence validation
   if (
-    !firstName || !lastName || !email || !password ||
-    !passwordConfirmation || !mobile || !userType || !role ||
-    !address || !city || !state || !panNumber || !gstNumber ||
-    !dob || !gender || !occupation || !annualIncome
+    !firstName  || !email || !password ||
+    !passwordConfirmation || !mobile  || !address
   ) {
+    setLoading(false);
     setError('Please fill all required fields');
     return;
   }
 
   const payload = {
-    first_name: firstName,
-    last_name: lastName,
+    name: firstName,
     email,
     password,
-    password_confirmation: passwordConfirmation,
-    mobile,
-    user_type: userType,
-    role,
+    // password_confirmation: passwordConfirmation,
+    phone_number: mobile,
+    role: 'customer',
     address,
-    city,
-    state,
-    pan_number: panNumber,
-    gst_number: gstNumber,
-    date_of_birth: dob,
-    gender,
-    occupation,
-    annual_income: annualIncome
   };
     try {
       console.log('Register payload:', payload);
       const response = await api.register(payload);
       console.log('Register response:', response);
-      if (response.success) {
+      if (response && response.token) {
             setSuccess('Registration successful! Navigating to login screen...');
+            // setLoading(false);
             setTimeout(() => {
                 navigation.navigate('Login');
             }, 3000); // waits for 3 seconds (3000 ms)
         } else {
+          // setLoading(false);
         console.log('Registration error response:', response);
         setError(response.message || 'Registration failed');
       }
@@ -100,55 +81,18 @@ export default function RegisterScreen({ navigation }) {
         contentContainerStyle={styles.scrollContent} 
         keyboardShouldPersistTaps="handled"
       >
-        <TextInput style={styles.input} placeholder="First Name" value={firstName} onChangeText={setFirstName} />
-        <TextInput style={styles.input} placeholder="Last Name" value={lastName} onChangeText={setLastName} />
+        <TextInput style={styles.input} placeholder="Name" value={firstName} onChangeText={setFirstName} />
         <TextInput style={styles.input} placeholder="Email" value={email} onChangeText={setEmail} />
         <TextInput style={styles.input} placeholder="Password" secureTextEntry value={password} onChangeText={setPassword} />
         <TextInput style={styles.input} placeholder="Password Confirmation" secureTextEntry value={passwordConfirmation} onChangeText={setPasswordConfirmation} />
         <TextInput style={styles.input} placeholder="Mobile" value={mobile} onChangeText={setMobile} />
 
-        <Text style={styles.label}>User Type</Text>
-        <View style={styles.pickerContainer}>
-          <Picker
-            selectedValue={userType}
-            onValueChange={setUserType}
-            style={styles.picker}
-            itemStyle={styles.pickerItem}
-          >
-            {userTypes.map(t => (
-              <Picker.Item label={t} value={t} key={t} />
-            ))}
-          </Picker>
-        </View>
-
-        <Text style={styles.label}>Role</Text>
-        <View style={styles.pickerContainer}>
-          <Picker
-            selectedValue={role}
-            onValueChange={setRole}
-            style={styles.picker}
-            itemStyle={styles.pickerItem}
-          >
-            {roles.map(r => (
-              <Picker.Item label={r} value={r} key={r} />
-            ))}
-          </Picker>
-        </View>
 
         <TextInput style={styles.input} placeholder="Address" value={address} onChangeText={setAddress} />
-        <TextInput style={styles.input} placeholder="City" value={city} onChangeText={setCity} />
-        <TextInput style={styles.input} placeholder="State" value={state} onChangeText={setState} />
-        <TextInput style={styles.input} placeholder="PAN Number" value={panNumber} onChangeText={setPanNumber} />
-        <TextInput style={styles.input} placeholder="GST Number" value={gstNumber} onChangeText={setGstNumber} />
-        <TextInput style={styles.input} placeholder="Date of Birth (YYYY-MM-DD)" value={dob} onChangeText={setDob} />
-        <TextInput style={styles.input} placeholder="Gender" value={gender} onChangeText={setGender} />
-        <TextInput style={styles.input} placeholder="Occupation" value={occupation} onChangeText={setOccupation} />
-        <TextInput style={styles.input} placeholder="Annual Income" value={annualIncome} onChangeText={setAnnualIncome} keyboardType="numeric" />
-
         {error ? <Text style={styles.error}>{error}</Text> : null}
         {success ? <Text style={styles.success}>{success}</Text> : null}
 
-        <Button title="Register" onPress={handleRegister} />
+        <Button title="Sign up" disabled={loading} onPress={handleRegister} />
       </ScrollView>
     </View>
   );

@@ -1,10 +1,14 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useContext } from 'react';
 import {
   View, Text, FlatList, Image, StyleSheet, TextInput, TouchableOpacity
 } from 'react-native';
-import { fetchProducts } from '../api/apiClient';
+// import { fetchProducts } from '../api/apiClient';
 import { useNavigation } from '@react-navigation/native';
 import { useCart } from '../context/CartContext';
+import api from '../services/api';
+
+import { AuthContext } from '../context/AuthContext';
+import { useAuth } from '../context/AuthContext'; // adjust relative path as needed
 
 
 export default function HomeScreen() {
@@ -14,13 +18,27 @@ export default function HomeScreen() {
   // const [cart, setCart] = useState([]);
   const [search, setSearch] = useState('');
   const { cart, addToCart, removeFromCart } = useCart();
+  // const { getToken } = useContext(AuthContext); // Or however you store token
+  const { getToken, user } = useContext(AuthContext);
+
+  const auth = useAuth();
+
+
 
   useEffect(() => {
-    fetchProducts().then(list => {
-      setProducts(list);
-      setDisplayedProducts(list);
+    // Get token (async) and fetch products
+    getToken().then(token => {
+      console.log('[HomeScreen] Retrieved token:', token);
+      if (token) {
+        api.fetchProducts(token).then(list => {
+          console.log('[HomeScreen] Fetched products:', list);
+          setProducts(list);
+          setDisplayedProducts(list);
+        });
+      }
     });
   }, []);
+
 
   const handleSearch = (text) => {
     setSearch(text);

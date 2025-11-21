@@ -4,15 +4,18 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAuth } from '../../context/AuthContext'; // adjust relative path as needed
 import { useCart } from '../../context/CartContext';
 import Icon from 'react-native-vector-icons/Ionicons'; // or Feather, MaterialIcons
+import { useContext } from 'react';
+import { AuthContext } from '../../context/AuthContext';
 
-
-// import Icon from 'react-native-vector-icons/MaterialIcons'; // Uncomment if using vector icons
 
 export default function SettingsScreen({ navigation }){
 const auth = useAuth();
 const { clearCart } = useCart();
+const { getToken, user } = useContext(AuthContext);
+
 
 const handleLogout = () => {
+  console.log('Logging out user:', user);
   Alert.alert(
     'Logout',
     'Are you sure you want to logout?',
@@ -46,66 +49,13 @@ return (
       {/* Profile Header */}
       <View style={styles.profileContainer}>
 
-        {/* <Icon name="person" size={40} color="#4Bab3a" style={styles.profileIcon} /> */}
-        {/* <View style={styles.profileIcon}/> */}
         {
             <View style={styles.avatarWrap}>
             <Text style={styles.avatarEmoji}>🧑‍💼</Text>
             </View>
         }
-        <Text style={styles.profileName}>Customer Name</Text>
-        {/* Add below line for subtitle if required */}
-        {/* <Text style={styles.profileSubtitle}>Agent</Text> */}
+        <Text style={styles.profileName}>{user.name}</Text>
       </View>
-
-      {/* Card Settings Section */}
-      <View style={styles.section}>
-        <TouchableOpacity style={styles.card} onPress={() => navigation.navigate('Info')}>
-          {/* <Icon name="info" size={24} color="#4Bab3a" style={styles.cardIcon} /> */}
-          <View style={styles.placeholderIcon}/>
-          <View>
-            <Text style={styles.cardTitle}>Info</Text>
-          </View>
-        </TouchableOpacity>
-
-        <TouchableOpacity style={styles.card} onPress={() => navigation.navigate('ChangePassword')}>
-          {/* <Icon name="lock" size={24} color="#ffb300" style={styles.cardIcon} /> */}
-          <View style={[styles.placeholderIcon, {backgroundColor:'#ffb300'}]}/>
-          <View>
-            <Text style={styles.cardTitle}>Change Password</Text>
-            <Text style={styles.cardSubtitle}>Update your login password</Text>
-          </View>
-        </TouchableOpacity>
-
-        <TouchableOpacity style={styles.card} onPress={() => navigation.navigate('Terms')}>
-          {/* <Icon name="description" size={24} color="#a98241" style={styles.cardIcon} /> */}
-          <View style={[styles.placeholderIcon, {backgroundColor:'#a98241'}]}/>
-          <View>
-            <Text style={styles.cardTitle}>Terms & Condition</Text>
-            <Text style={styles.cardSubtitle}>View app terms and conditions</Text>
-          </View>
-        </TouchableOpacity>
-
-        <TouchableOpacity style={styles.card} onPress={() => navigation.navigate('ContactUs')}>
-          {/* <Icon name="support-agent" size={24} color="#43b0c4" style={styles.cardIcon} /> */}
-          <View style={[styles.placeholderIcon, {backgroundColor:'#43b0c4'}]}/>
-          <View>
-            <Text style={styles.cardTitle}>Contact Us</Text>
-            <Text style={styles.cardSubtitle}>For enquiry and support</Text>
-          </View>
-        </TouchableOpacity>
-
-        <TouchableOpacity style={styles.card} onPress={() => navigation.navigate('HelpDesk')}>
-          {/* <Icon name="support-agent" size={24} color="#43b0c4" style={styles.cardIcon} /> */}
-          <View style={[styles.placeholderIcon, {backgroundColor:'#43b0c4'}]}/>
-          <View>
-            <Text style={styles.cardTitle}>Helpdesk</Text>
-            <Text style={styles.cardSubtitle}>For quiries and feedback</Text>
-          </View>
-        </TouchableOpacity>
-      </View>
-
-      {/* Logout Button at the Bottom */}
       <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
         <Text style={styles.logoutText}>Logout</Text>
       </TouchableOpacity>

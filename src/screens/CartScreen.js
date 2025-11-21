@@ -63,6 +63,12 @@ export default function CartScreen() {
   return (
     <View style={styles.container}>
       <Text style={styles.header}>Your Cart</Text>
+      <TouchableOpacity
+      style={{ marginBottom: 16}}
+      onPress={() => navigation.navigate('MainTabs')}
+    >
+      <Text style={{ fontSize: 16, color: '#007bff' }}>← Back</Text>
+    </TouchableOpacity>
       <FlatList
         data={cart}
         renderItem={renderItem}
